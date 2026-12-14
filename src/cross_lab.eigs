@@ -427,7 +427,7 @@ define _cross_tape_tasks_containers(size) as:
     assert_eq of ["cross: replay of a task-mutated container is identical", rep[1], rec[1]]
     nrec is len of [l for l in lines if (starts_with of [l, "N 0 random_int="]) or (starts_with of [l, "N 0 random_hex="])]
     at is index_of of [rec[1], "nondet="]
-    claimed is num of (trim of (substr of [rec[1], at + 7, (len of rec[1]) - at - 7]))
+    claimed is num of (trim of (rec[1][at + 7:]))
     assert_true of ["cross: the child counted its nondet calls", claimed > 0]
     assert_eq of ["cross: every counted nondet call is an N record", nrec, claimed]
     return nrec
