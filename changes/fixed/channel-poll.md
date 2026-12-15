@@ -1,0 +1,1 @@
+- Read worker replies with both the pinned and paired channel receive APIs.

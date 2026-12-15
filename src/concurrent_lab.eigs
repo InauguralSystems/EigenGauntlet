@@ -27,8 +27,15 @@ define concurrent_run(size) as:
     checksum is 0
     spins is 0
     loop while received < workers and spins < 2000:
-        msg is try_recv of ch
-        if msg != null:
+        # The release pin delivers a dict or null. Newer runtimes wrap
+        # each delivery in [ok, value], including an empty poll.
+        local result is try_recv of ch
+        local ok is result != null
+        local msg is result
+        if type of result == "list":
+            ok is result[0]
+            msg is result[1]
+        if ok:
             checksum is checksum + msg.total
             received is received + 1
         else:
