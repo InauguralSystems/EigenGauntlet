@@ -1,6 +1,12 @@
 name: CI
 
 on:
+  workflow_dispatch:
+    inputs:
+      calibrate:
+        description: Verify that a failing test summary fails this job
+        type: boolean
+        default: false
   push:
     branches: [main]
   pull_request:
@@ -17,6 +23,11 @@ jobs:
           git clone --branch phase2-consumers-3 --depth 1 https://github.com/InauguralSystems/EigenScript.git /tmp/eigenscript
           cd /tmp/eigenscript && make build
           echo "/tmp/eigenscript/src" >> $GITHUB_PATH
+
+      - name: Run EigenScript test files
+        env:
+          EIGS_TEST_FORCE_SUMMARY_FAILURE: ${{ inputs.calibrate && '1' || '0' }}
+        run: eigenscript --test tests
 
       - name: Run smoke suite
         run: tests/run_smoke.sh
