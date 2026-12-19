@@ -10,7 +10,11 @@ mkdir -p "$OUT"
 
 run_champion_arm() {
   local arm=$1 off=$2
-  env EIGS_JIT_OFF="$off" EIGS_JIT_STATS=1 EIGS_TRACE="$OUT/$arm.tape" \
+  # The v16 header includes a per-process dictionary key. Use the same
+  # measurement key for both recordings so every byte remains comparable.
+  # Replay takes its key from the tape. Keep the pin local to this benchmark.
+  env EIGS_HASH_KEY=0123456789abcdef0123456789abcdef \
+    EIGS_JIT_OFF="$off" EIGS_JIT_STATS=1 EIGS_TRACE="$OUT/$arm.tape" \
     "$EIGS" "$ROOT/evidence/50/champion.eigs" \
     >"$OUT/$arm.record.stdout" 2>"$OUT/$arm.record.stderr"
   env EIGS_JIT_OFF="$off" EIGS_JIT_STATS=1 EIGS_REPLAY="$OUT/$arm.tape" \
