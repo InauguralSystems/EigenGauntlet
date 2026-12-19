@@ -302,7 +302,7 @@ define _cross_numbers_in_slots_tasks_comprehension(size) as:
     # comprehension x dict iteration. Values chosen to sit near the encoding's
     # edges: -0, a non-representable sum, 2^53+1, float overflow, the
     # smallest subnormal. Each task gets a deep COPY, mutates numbers in its
-    # copy's slots, and returns them by join AND by mailbox.
+    # copy's slots, and returns doubled values by join and the mutated box by mailbox.
     edge is [-0.0, 0.1 + 0.2, 9007199254740993, 1e308, 0 - 1e308, 5e-324, 2.5, 0 - 7]
     vals is []
     k is 0
@@ -311,11 +311,12 @@ define _cross_numbers_in_slots_tasks_comprehension(size) as:
             append of [vals, v]
         k is k + 1
     shared is {"vals": vals, "count": 0, "first": vals[1]}
+    main_task is task_self of null
     define slot_bumper(box) as:
         local out is [v * 2 for v in box.vals]
         box.vals[0] is 42
         box.count is box.count + 1
-        task_send of [0, box]
+        task_send of [main_task, box]
         return out
     ids is [task_spawn of [slot_bumper, shared] for w in [1, 2, 3]]
     doubled is [task_join of t for t in ids]
