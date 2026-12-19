@@ -1,0 +1,1 @@
+- Send slot updates to the saved main task handle so the crossing works with tagged task handles (#73).
