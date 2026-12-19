@@ -56,7 +56,7 @@ if vm_stats["compiled"] != 0 or jit_stats["compiled"] <= 0:
 
 result = {
     "schema": "eigengauntlet.issue-50.v1",
-    "eigenscript": "0.46.0",
+    "eigenscript": text("version.log").strip(),
     "champion": {
         "machine": "1RB1LC_1RC1RB_1RD0LE_1LA1LD_1RZ0LA",
         "transitions": int(m.group(1)), "ones": int(m.group(2)),

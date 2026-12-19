@@ -14,6 +14,8 @@ nondet is 1
 
 board is {"cells": [0 for k in range of n], "who": []}
 
+main_task is task_self of null
+
 define worker(box) as:
     local me is task_self of null
     local j is 0
@@ -22,7 +24,7 @@ define worker(box) as:
         append of [box.who, me]
         task_yield of null
         j is j + 1
-    task_send of [0, box]
+    task_send of [main_task, box]
     return me
 
 ids is [task_spawn of [worker, board] for w in [1, 2, 3]]
